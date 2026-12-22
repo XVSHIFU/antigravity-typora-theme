@@ -1,0 +1,1507 @@
+/* ==========================================================================
+ * Antigravity Dark — Typora Theme (Dark Prismatic Pixel · 深空像素)
+ * Reference: Antigravity Spectrum Palette Kit (90-8-2 Ratio Rule)
+ * - 90% Deep Space Void (#0b0e14) & Abyss Sidebar (#07090d) + Lunar White (#e6ecf5)
+ * -  8% Subtle Deep-Space Aurora Atmospheric Edge Glow
+ * -  2% Luminous 6-Step Pixel Neon Spectrum (Yellow/Orange/Pink/Purple/Blue/Emerald)
+ * ========================================================================== */
+
+:root {
+    /* Core Surface & Text Neutrals (90%) */
+    --bg-color: #0b0e14;
+    --side-bar-bg-color: #07090d;
+    --card-bg-color: #131720;
+    --window-bg-color: #171c26;
+    --text-color: #e6ecf5;
+    --heading-color: #f4f7fc;
+    --control-text-color: #8b98ad;
+    --blur-text-color: #5b677d;
+    --border-color: #1f2636;
+    --border-strong-color: #2f394f;
+    --window-border: 1px solid #1f2636;
+
+    /* Selection & Navigation States */
+    --select-text-bg-color: rgba(94, 162, 255, 0.26);
+    --select-text-font-color: #f4f7fc;
+    --search-select-bg-color: #ffe047;
+    --search-select-text-color: #0b0e14;
+    --item-hover-bg-color: rgba(94, 162, 255, 0.10);
+    --active-file-bg-color: rgba(94, 162, 255, 0.16);
+    --active-file-border-color: #5ea2ff;
+    --active-file-text-color: #84baff;
+
+    /* Antigravity 6-Step Dark Pixel Spectrum (2%) */
+    --accent-color: #5ea2ff;
+    --accent-hover-color: #84baff;
+    --accent-text-color: #5ea2ff;
+    --primary-color: #5ea2ff;
+    --spectrum-yellow: #ffe047;
+    --spectrum-orange: #ff7847;
+    --spectrum-pink: #f04c8a;
+    --spectrum-purple: #c084fc;
+    --spectrum-purple-core: #b455f6;
+    --spectrum-blue: #5ea2ff;
+    --spectrum-green: #34d399;
+    --spectrum-cyan: #22d3ee;
+
+    /* Prismatic Neon Ribbon & Subtle Halos (8%) */
+    --spectrum-ribbon: linear-gradient(90deg, #ffe047 0%, #ff7847 20%, #f04c8a 40%, #a855f7 60%, #5ea2ff 80%, #34d399 100%);
+    --spectrum-ribbon-soft: linear-gradient(90deg, rgba(255, 224, 71, 0.82) 0%, rgba(255, 120, 71, 0.75) 20%, rgba(240, 76, 138, 0.70) 40%, rgba(168, 85, 247, 0.65) 60%, rgba(94, 162, 255, 0.55) 80%, rgba(52, 211, 153, 0.0) 100%);
+    --halo-a: rgba(94, 162, 255, 0.09);
+    --halo-b: rgba(180, 85, 246, 0.085);
+    --halo-c: rgba(255, 224, 71, 0.045);
+    --halo-d: rgba(52, 211, 153, 0.065);
+
+    /* Quote, Table & Code Surfaces */
+    --quote-bg-color: #121722;
+    --quote-text-color: #c8d3e6;
+    --table-border-strong-color: #273044;
+    --table-row-border-color: rgba(230, 236, 245, 0.08);
+    --table-alt-color: #141925;
+    --table-hover-color: rgba(94, 162, 255, 0.07);
+
+    --code-bg-color: #11151f;
+    --code-text-color: #e6ecf5;
+    --code-border-color: #232c40;
+    --code-muted-color: #7d8ca3;
+    --code-keyword-color: #c084fc;
+    --code-string-color: #34d399;
+    --code-number-color: #ffe047;
+    --code-symbol-color: #5ea2ff;
+    --code-type-color: #22d3ee;
+    --code-attr-color: #ff7847;
+    --code-tag-color: #f04c8a;
+    --inline-code-color: #7dd3fc;
+    --inline-code-bg-color: #161d2b;
+    --inline-code-border-color: #273248;
+    --rawblock-edit-panel-bd: #273248;
+
+    /* Mermaid (keep this the only occurrence of the property name in this file) */
+    --mermaid-theme: dark;
+    --diagram-bg-color: #11151f;
+    --panel-border-color: var(--border-color);
+    --mermaid-node-color: #172338;
+    --mermaid-node-border-color: #5ea2ff;
+    --mermaid-text-color: var(--text-color);
+    --mermaid-line-color: #93a4bd;
+    --mermaid-label-color: #9fb0c8;
+    --mermaid-cluster-color: #151b28;
+    --mermaid-cluster-border-color: #2e3952;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 14px 36px -14px rgba(0, 0, 0, 0.68);
+
+    /* Typography — Google Noto Sans + Noto Sans SC (VF) & Maple Mono CN */
+    --font-heading: "Noto Sans", "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+    --font-body: "Noto Sans", "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+    --font-ui: "Noto Sans", "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-mono: "Maple Mono Normal NF CN", "Maple Mono NF CN", "Cascadia Code", "JetBrains Mono", "Fira Code", "SF Mono", Consolas, "Sarasa Mono SC", monospace;
+}
+
+/* ==========================================================================
+ * Base Canvas & Deep-Space Aurora Atmosphere
+ * ========================================================================== */
+html {
+    font-size: 16px;
+    background-color: var(--bg-color);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.78;
+    letter-spacing: 0.01em;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+content {
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(50% 340px at 18% 0%, var(--halo-a), transparent 72%),
+        radial-gradient(48% 320px at 84% 0%, var(--halo-b), transparent 72%),
+        radial-gradient(42% 280px at 44% 6%, var(--halo-c), transparent 74%),
+        radial-gradient(44% 300px at 72% 8%, var(--halo-d), transparent 74%);
+    background-size: 100% 380px;
+    background-repeat: no-repeat;
+    background-position: top left;
+    background-attachment: local;
+}
+
+#write {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 44px 44px 128px;
+    background-color: transparent !important;
+    caret-color: var(--spectrum-yellow);
+}
+
+@media only screen and (min-width: 1400px) {
+    #write {
+        max-width: 900px;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    #write {
+        padding: 26px 20px 88px;
+    }
+}
+
+::selection {
+    background-color: var(--select-text-bg-color);
+    color: var(--select-text-font-color);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(230, 236, 245, 0.16);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(94, 162, 255, 0.42);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+/* ==========================================================================
+ * Headings
+ * ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+    position: relative;
+    font-family: var(--font-heading);
+    color: var(--heading-color);
+    font-weight: 650;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    margin-top: 2em;
+    margin-bottom: 0.78em;
+}
+
+h1 tt, h1 code,
+h2 tt, h2 code,
+h3 tt, h3 code,
+h4 tt, h4 code,
+h5 tt, h5 code,
+h6 tt, h6 code {
+    font-size: 0.88em;
+}
+
+h1 {
+    font-size: 2.1em;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    padding-bottom: 0.42em;
+    border-bottom: none;
+}
+
+#write > h1::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--spectrum-ribbon-soft);
+}
+
+h2 {
+    font-size: 1.55em;
+    font-weight: 700;
+    padding-bottom: 0.32em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#write > h2::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 0.82em;
+    margin-right: 0.48em;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--spectrum-blue), var(--spectrum-purple-core));
+    vertical-align: -0.06em;
+}
+
+h3 {
+    font-size: 1.28em;
+    font-weight: 650;
+}
+
+h4 {
+    font-size: 1.12em;
+    font-weight: 650;
+}
+
+h5 {
+    font-size: 1.02em;
+    font-weight: 600;
+}
+
+h6 {
+    font-size: 0.92em;
+    font-weight: 600;
+    color: var(--control-text-color);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2.2em;
+}
+
+#write > h1:first-child,
+#write > h2:first-child,
+#write > h3:first-child,
+#write > h4:first-child,
+#write > h5:first-child,
+#write > h6:first-child {
+    margin-top: 0.5em;
+}
+
+#write > h3.md-focus:before { left: -1.6rem; top: 0.25rem; }
+#write > h4.md-focus:before { left: -1.6rem; top: 0.2rem; }
+#write > h5.md-focus:before { left: -1.6rem; top: 0.2rem; }
+#write > h6.md-focus:before { left: -1.6rem; top: 0.2rem; }
+
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    text-decoration: none;
+}
+
+/* ==========================================================================
+ * Links, Paragraphs, Lists & Dividers
+ * ========================================================================== */
+a {
+    color: var(--accent-text-color);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(94, 162, 255, 0.30);
+    transition: color 0.16s ease, border-bottom-color 0.16s ease;
+}
+
+a:hover {
+    color: var(--accent-hover-color);
+    border-bottom-color: var(--accent-hover-color);
+}
+
+p, ul, ol, dl, table, pre {
+    margin: 1.15em 0;
+}
+
+#write > ul:first-child,
+#write > ol:first-child,
+#write > p:first-child {
+    margin-top: 24px;
+}
+
+ul, ol {
+    padding-left: 1.85em;
+}
+
+li {
+    margin: 0.36em 0;
+}
+
+li > ol,
+li > ul {
+    margin: 0.2em 0;
+}
+
+#write li p {
+    margin-top: 0.2em;
+    margin-bottom: 0.2em;
+}
+
+#write li p.first {
+    display: inline-block;
+    margin-top: 0;
+}
+
+#write ul > li::marker {
+    color: var(--spectrum-blue);
+}
+
+#write ol > li::marker {
+    color: var(--spectrum-purple);
+    font-weight: 600;
+}
+
+strong {
+    color: var(--heading-color);
+    font-weight: 650;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--border-strong-color) 18%, var(--border-strong-color) 82%, transparent 100%);
+    margin: 2.8em 0;
+}
+
+/* ==========================================================================
+ * Blockquotes & GitHub-Style Alerts
+ * ========================================================================== */
+blockquote {
+    position: relative;
+    border-left: none;
+    background-color: var(--quote-bg-color);
+    padding: 0.95em 1.4em 0.95em 1.7em;
+    color: var(--quote-text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    margin: 1.45em 0;
+}
+
+blockquote::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 10px;
+    bottom: 10px;
+    width: 3.5px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--spectrum-blue) 0%, var(--spectrum-purple-core) 52%, var(--spectrum-green) 100%);
+}
+
+blockquote p {
+    margin: 0.45em 0;
+}
+
+blockquote blockquote {
+    margin: 0.9em 0 0.4em;
+    background-color: var(--bg-color);
+}
+
+/* GitHub-style Alerts mapped to Antigravity Dark 6-step Pixel Spectrum (inset pill bar, no hooked corners) */
+.md-alert {
+    position: relative;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.9em 1.35em 0.9em 1.7em;
+    margin: 1.45em 0;
+    background-color: var(--quote-bg-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.md-alert::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 7px;
+    top: 10px;
+    bottom: 10px;
+    width: 3.5px;
+    border-radius: 999px;
+    background: var(--border-strong-color);
+}
+
+.md-alert:has(.md-alert-text-note) {
+    border-color: rgba(94, 162, 255, 0.25);
+    background-color: rgba(94, 162, 255, 0.08);
+}
+.md-alert:has(.md-alert-text-note)::before { background: var(--spectrum-blue); }
+
+.md-alert:has(.md-alert-text-tip) {
+    border-color: rgba(52, 211, 153, 0.25);
+    background-color: rgba(52, 211, 153, 0.08);
+}
+.md-alert:has(.md-alert-text-tip)::before { background: var(--spectrum-green); }
+
+.md-alert:has(.md-alert-text-important) {
+    border-color: rgba(180, 85, 246, 0.28);
+    background-color: rgba(180, 85, 246, 0.09);
+}
+.md-alert:has(.md-alert-text-important)::before { background: var(--spectrum-purple); }
+
+.md-alert:has(.md-alert-text-warning) {
+    border-color: rgba(255, 224, 71, 0.26);
+    background-color: rgba(255, 224, 71, 0.075);
+}
+.md-alert:has(.md-alert-text-warning)::before { background: var(--spectrum-yellow); }
+
+.md-alert:has(.md-alert-text-caution) {
+    border-color: rgba(240, 76, 138, 0.28);
+    background-color: rgba(240, 76, 138, 0.085);
+}
+.md-alert:has(.md-alert-text-caution)::before { background: var(--spectrum-pink); }
+
+.md-alert-text-note,
+.md-alert-text-tip,
+.md-alert-text-important,
+.md-alert-text-warning,
+.md-alert-text-caution {
+    font-weight: 650;
+}
+
+.md-alert-text-note      { color: var(--spectrum-blue); }
+.md-alert-text-tip       { color: var(--spectrum-green); }
+.md-alert-text-important { color: var(--spectrum-purple); }
+.md-alert-text-warning   { color: var(--spectrum-yellow); }
+.md-alert-text-caution   { color: var(--spectrum-pink); }
+
+/* ==========================================================================
+ * Tables — Deep Space Panel
+ * ========================================================================== */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    margin: 1.8em 0;
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--table-border-strong-color);
+    overflow: hidden;
+}
+
+table th,
+table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--table-row-border-color);
+}
+
+table th {
+    background-color: var(--window-bg-color);
+    font-weight: 650;
+    color: var(--heading-color);
+    border-bottom: 1px solid var(--table-border-strong-color);
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tr:hover td {
+    background-color: var(--table-hover-color);
+}
+
+/* Prevent long inline code tokens in a single-code cell from stretching tables */
+table td:has(> .td-span > [md-inline="code"]:only-child) {
+    max-width: 16em;
+}
+
+table td code {
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+ * Inline Code, Mark, Kbd, Abbr, Del, Ins
+ * ========================================================================== */
+code, tt {
+    font-family: var(--font-mono);
+    border: 1px solid var(--inline-code-border-color);
+    background-color: var(--inline-code-bg-color);
+    color: var(--inline-code-color);
+    border-radius: 6px;
+    padding: 0.1em 0.36em;
+    margin: 0 0.16em;
+    font-size: 0.87em;
+    font-weight: 550;
+    overflow-wrap: break-word;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+#write mark {
+    background: rgba(255, 224, 71, 0.24);
+    color: #fff3b0;
+    border-radius: 4px;
+    padding: 0.06em 0.22em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+#write kbd {
+    font-family: var(--font-mono);
+    font-size: 0.83em;
+    color: var(--heading-color);
+    background-color: var(--window-bg-color);
+    border: 1px solid var(--border-strong-color);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    padding: 0.1em 0.44em;
+    margin: 0 0.12em;
+}
+
+#write abbr {
+    border-bottom: 1px dotted var(--control-text-color);
+    text-decoration: none;
+    cursor: help;
+}
+
+#write del, #write s {
+    color: var(--control-text-color);
+    text-decoration-color: var(--control-text-color);
+}
+
+#write u, #write ins {
+    text-decoration-color: var(--accent-color);
+    text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+ * Fenced Code Blocks & Dark Pixel CLI Syntax Highlighting
+ * ========================================================================== */
+.md-fences {
+    position: relative;
+    font-family: var(--font-mono);
+    border: 1px solid var(--code-border-color);
+    background-color: var(--code-bg-color);
+    color: var(--code-text-color);
+    border-radius: 12px;
+    padding: 1.05em 1.25em;
+    font-size: 0.89em;
+    line-height: 1.65;
+    box-shadow: var(--shadow-sm);
+    margin: 1.4em 0;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.md-fences:hover {
+    border-color: rgba(94, 162, 255, 0.42);
+    box-shadow: var(--shadow-md);
+}
+
+.md-fences.md-focus {
+    border-color: rgba(94, 162, 255, 0.65);
+    box-shadow: 0 0 0 1.5px rgba(94, 162, 255, 0.30), 0 14px 36px -14px rgba(180, 85, 246, 0.34);
+}
+
+.md-fences pre,
+.md-fences code,
+.md-fences tt,
+.md-fences .CodeMirror,
+.md-fences .CodeMirror pre,
+.md-fences .cm-s-inner {
+    font-family: var(--font-mono) !important;
+    color: inherit !important;
+}
+
+.md-fences .cm-s-inner span {
+    font-family: var(--font-mono) !important;
+}
+
+.md-fences code,
+.md-fences tt {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-weight: inherit !important;
+}
+
+.md-fences .CodeMirror,
+.md-fences .CodeMirror-scroll,
+.md-fences .CodeMirror-sizer,
+.md-fences .CodeMirror-gutters,
+.md-fences .CodeMirror-lines {
+    background-color: transparent !important;
+}
+
+.md-fences .CodeMirror-cursor {
+    border-left: 2px solid var(--spectrum-yellow) !important;
+}
+
+.cm-s-inner .CodeMirror-selected,
+.md-fences .CodeMirror-selected {
+    background: var(--select-text-bg-color) !important;
+}
+
+.md-fences .CodeMirror-gutters {
+    background: transparent;
+    border-right: 1px solid var(--code-border-color);
+}
+
+.md-fences .CodeMirror-linenumber {
+    color: var(--code-muted-color);
+}
+
+/* Antigravity Dark Pixel Syntax Palette */
+.md-fences .cm-comment {
+    color: var(--code-muted-color) !important;
+    font-style: italic;
+}
+
+.md-fences .cm-meta {
+    color: var(--code-muted-color) !important;
+}
+
+.md-fences .cm-keyword,
+.md-fences .cm-builtin {
+    color: var(--code-keyword-color) !important;
+    font-weight: 550;
+}
+
+.md-fences .cm-string,
+.md-fences .cm-string-2 {
+    color: var(--code-string-color) !important;
+}
+
+.md-fences .cm-number,
+.md-fences .cm-atom {
+    color: var(--code-number-color) !important;
+}
+
+.md-fences .cm-def,
+.md-fences .cm-link {
+    color: var(--code-symbol-color) !important;
+}
+
+.md-fences .cm-property,
+.md-fences .cm-variable-2,
+.md-fences .cm-variable-3,
+.md-fences .cm-type {
+    color: var(--code-type-color) !important;
+}
+
+.md-fences .cm-attribute,
+.md-fences .cm-qualifier {
+    color: var(--code-attr-color) !important;
+}
+
+.md-fences .cm-tag,
+.md-fences .cm-error {
+    color: var(--code-tag-color) !important;
+}
+
+.md-fences .cm-operator,
+.md-fences .cm-variable,
+.md-fences .cm-bracket {
+    color: var(--code-text-color) !important;
+}
+
+.md-lang {
+    color: var(--code-muted-color);
+}
+
+.code-tooltip {
+    box-shadow: var(--shadow-sm);
+    border-radius: 8px;
+    border: 1px solid var(--border-strong-color);
+    background-color: var(--window-bg-color);
+    color: var(--control-text-color);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.md-fences .code-tooltip {
+    bottom: -1.65rem;
+    padding: 2px 8px;
+}
+
+/* ==========================================================================
+ * Source Code Mode (Ctrl+/)
+ * ========================================================================== */
+#typora-source,
+#typora-source .cm-header,
+#typora-source .cm-code,
+#typora-source .cm-comment,
+#typora-source .cm-overlay,
+#typora-source .cm-block-start,
+#typora-source .cm-table-row {
+    font-family: var(--font-mono);
+}
+
+#typora-source .CodeMirror-lines {
+    max-width: 840px;
+    margin: 0 auto;
+}
+
+.cm-s-typora-default .cm-header,
+.cm-s-typora-default .cm-property {
+    color: var(--spectrum-blue);
+}
+
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+    border-left: 2px solid var(--spectrum-yellow);
+}
+
+.cm-s-typora-default .cm-comment,
+.cm-s-typora-default .cm-code {
+    color: var(--code-muted-color);
+}
+
+.cm-s-typora-default .cm-string {
+    color: var(--code-string-color);
+}
+
+.cm-s-typora-default .cm-atom,
+.cm-s-typora-default .cm-number {
+    color: var(--code-number-color);
+}
+
+.cm-s-typora-default .cm-tag,
+.cm-s-typora-default .cm-link {
+    color: var(--code-type-color);
+}
+
+.cm-s-typora-default .CodeMirror-activeline-background {
+    background: rgba(94, 162, 255, 0.08);
+}
+
+/* ==========================================================================
+ * Task Lists, Images, TOC, YAML, Footnotes, MathJax & Diagrams
+ * ========================================================================== */
+#write .task-list-item,
+#write .md-task-list-item {
+    list-style-type: none !important;
+    padding-left: 0;
+    position: relative;
+}
+
+#write .task-list-item::marker,
+#write .md-task-list-item::marker {
+    content: "";
+}
+
+#write .task-list-item > p,
+#write .task-list-item > p.first,
+#write .md-task-list-item > p,
+#write .md-task-list-item > p.first {
+    display: block;
+}
+
+#write .task-list-item-checkbox,
+#write .md-task-list-item > input {
+    position: absolute;
+    top: 0.38em;
+    left: -1.42em;
+    margin: 0;
+    font-size: inherit;
+    width: 0.96em;
+    height: 0.96em;
+    accent-color: var(--accent-color);
+    cursor: pointer;
+    transition: transform 0.16s ease;
+}
+
+#write .task-list-item-checkbox:hover,
+#write .md-task-list-item > input:hover {
+    transform: scale(1.08);
+}
+
+#write .task-list-item:has(> input:checked),
+#write .md-task-list-item:has(> input:checked) {
+    color: var(--control-text-color);
+}
+
+#write img {
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: block;
+    margin: 1em auto;
+    max-width: 100%;
+}
+
+#write img:hover {
+    transform: scale(1.008);
+    box-shadow: var(--shadow-md);
+}
+
+#write :is(h1, h2, h3, h4, h5, h6) + p:has(> img),
+#write :is(h1, h2, h3, h4, h5, h6) + p:has(> .md-image),
+#write :is(h1, h2, h3, h4, h5, h6) + figure {
+    margin-top: 0.45em;
+}
+
+#write li > .md-image,
+#write li > p > .md-image,
+#write li > img,
+#write li > p > img {
+    display: block;
+    margin: 0.55em 0 0.75em;
+    max-width: 100%;
+    text-align: left;
+}
+
+.md-image > .md-meta {
+    color: var(--control-text-color);
+    font-size: 0.85em;
+    text-align: center;
+    display: block;
+    margin-top: 8px;
+}
+
+/* TOC */
+.md-toc {
+    margin-top: 20px;
+    padding: 20px 24px;
+    background-color: var(--card-bg-color);
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.md-toc-content {
+    color: var(--control-text-color);
+}
+
+.md-toc-item {
+    display: block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.md-toc-item a {
+    border-bottom: none;
+    color: inherit;
+}
+
+.md-toc-item:hover {
+    color: var(--accent-text-color);
+    background-color: var(--item-hover-bg-color);
+    text-decoration: none;
+}
+
+.md-toc-item:hover a {
+    color: var(--accent-text-color);
+    border-bottom: none;
+}
+
+/* YAML Front Matter */
+#write pre.md-meta-block {
+    padding: 1.1rem 1.3rem;
+    font-size: 85%;
+    line-height: 1.55;
+    background-color: var(--card-bg-color);
+    border: 1px dashed var(--border-strong-color);
+    border-radius: 10px;
+    color: var(--control-text-color);
+    margin-top: 0 !important;
+    font-family: var(--font-mono);
+}
+
+/* Tags & Footnotes */
+.md-tag {
+    color: var(--spectrum-blue);
+    background-color: rgba(94, 162, 255, 0.14);
+    padding: 0.18em 0.52em;
+    border-radius: 999px;
+    font-size: 0.88em;
+    font-weight: 550;
+}
+
+sup.md-footnote {
+    background-color: var(--inline-code-bg-color);
+    color: var(--spectrum-blue);
+    border-radius: 999px;
+    padding: 0 5px;
+    font-weight: 600;
+}
+
+.md-def-name,
+.md-def-content {
+    color: var(--quote-text-color);
+}
+
+.footnote-line {
+    border-top: 1px solid var(--border-color);
+}
+
+/* MathJax & Diagrams (light surface preserves black Mermaid SVG strokes) */
+.md-mathjax-midline {
+    background: var(--window-bg-color);
+    border-radius: 6px;
+    padding: 2px 5px;
+}
+
+.mathjax-block > .code-tooltip {
+    bottom: 0.375rem;
+    box-shadow: var(--shadow-md);
+    border-radius: 8px;
+}
+
+.md-diagram-panel {
+    border: 1px solid var(--panel-border-color);
+    border-radius: 12px;
+    background-color: var(--diagram-bg-color);
+    padding: 12px;
+}
+
+/* Antigravity Dark Mermaid Restyling (preserves user style / classDef / linkStyle) */
+#write .md-diagram-panel svg {
+    font-family: var(--font-ui) !important;
+}
+
+#write .md-diagram-panel svg[aria-roledescription="flowchart-v2"] .node :is(rect, polygon, circle, ellipse, path.basic),
+#write .md-diagram-panel svg:is([aria-roledescription="class"], [aria-roledescription="classDiagram"]) .node :is(rect, path),
+#write .md-diagram-panel svg[aria-roledescription="er"] .entityBox,
+#write .md-diagram-panel svg[aria-roledescription="stateDiagram"] .node :is(rect, polygon, circle),
+#write .md-diagram-panel svg[aria-roledescription="sequence"] :is(rect.actor, .actor-man circle) {
+    fill: var(--mermaid-node-color);
+    stroke: var(--mermaid-node-border-color);
+    stroke-width: 1.25px;
+}
+
+#write .md-diagram-panel svg[aria-roledescription="flowchart-v2"] .node rect.label-container:not([rx]),
+#write .md-diagram-panel svg[aria-roledescription="sequence"] rect.actor {
+    rx: 8px;
+    ry: 8px;
+}
+
+#write .md-diagram-panel svg[aria-roledescription="flowchart-v2"] .node rect.label-container[rx] {
+    rx: 14px;
+    ry: 14px;
+}
+
+#write .md-diagram-panel svg:is([aria-roledescription="flowchart-v2"], [aria-roledescription="class"], [aria-roledescription="classDiagram"], [aria-roledescription="stateDiagram"]) .nodeLabel {
+    color: var(--mermaid-text-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="er"] .entityLabel {
+    fill: var(--mermaid-text-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="sequence"] :is(text.actor, text.actor > tspan, .noteText, .noteText > tspan) {
+    fill: var(--mermaid-text-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="flowchart-v2"] .flowchart-link,
+#write .md-diagram-panel svg:is([aria-roledescription="class"], [aria-roledescription="classDiagram"]) .relation,
+#write .md-diagram-panel svg[aria-roledescription="er"] .relationshipLine,
+#write .md-diagram-panel svg[aria-roledescription="stateDiagram"] .transition {
+    stroke: var(--mermaid-line-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="flowchart-v2"] .marker,
+#write .md-diagram-panel svg:is([aria-roledescription="class"], [aria-roledescription="classDiagram"], [aria-roledescription="stateDiagram"]) marker path {
+    fill: var(--mermaid-line-color);
+    stroke: var(--mermaid-line-color);
+}
+
+#write .md-diagram-panel svg:is([aria-roledescription="flowchart-v2"], [aria-roledescription="class"], [aria-roledescription="classDiagram"], [aria-roledescription="stateDiagram"]) :is(span.edgeLabel, .edgeLabel p, .labelBkg) {
+    background-color: var(--diagram-bg-color);
+    color: var(--mermaid-label-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="flowchart-v2"] .cluster rect,
+#write .md-diagram-panel svg[aria-roledescription="stateDiagram"] .statediagram-cluster rect,
+#write .md-diagram-panel svg[aria-roledescription="sequence"] :is(rect.note, .labelBox, rect[class^="activation"]) {
+    fill: var(--mermaid-cluster-color);
+    stroke: var(--mermaid-cluster-border-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="flowchart-v2"] .cluster rect {
+    rx: 10px;
+    ry: 10px;
+}
+
+#write .md-diagram-panel svg[aria-roledescription="stateDiagram"] .statediagram-cluster rect.inner {
+    fill: var(--diagram-bg-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="flowchart-v2"] .cluster-label :is(span, p) {
+    color: var(--mermaid-label-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="sequence"] :is(.messageText, .labelText, .labelText > tspan, .loopText, .loopText > tspan) {
+    fill: var(--mermaid-label-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="sequence"] :is(.actor-line, .loopLine) {
+    stroke: var(--mermaid-cluster-border-color);
+}
+
+#write .md-diagram-panel svg[aria-roledescription="sequence"] .actor-man line {
+    stroke: var(--mermaid-node-border-color);
+}
+
+/* Antigravity Dark 6-Step Pixel Spectrum Pie Chart & Legend (!important overrides Mermaid inline fills) */
+#write .md-diagram-panel svg[aria-roledescription="pie"] .pieTitleText,
+#write .md-diagram-panel svg[aria-roledescription="pie"] .legend text {
+    fill: var(--mermaid-text-color) !important;
+}
+#write .md-diagram-panel svg[aria-roledescription="pie"] text.slice {
+    fill: #0b0e14 !important;
+    font-weight: 650;
+}
+#write .md-diagram-panel svg[aria-roledescription="pie"] .pieCircle {
+    stroke: var(--diagram-bg-color) !important;
+    stroke-width: 2px !important;
+}
+#write .md-diagram-panel svg[aria-roledescription="pie"] path.pieCircle:nth-child(1 of path.pieCircle) { fill: #5ea2ff !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] path.pieCircle:nth-child(2 of path.pieCircle) { fill: #b455f6 !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] path.pieCircle:nth-child(3 of path.pieCircle) { fill: #34d399 !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] path.pieCircle:nth-child(4 of path.pieCircle) { fill: #ffe047 !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] path.pieCircle:nth-child(5 of path.pieCircle) { fill: #f04c8a !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] path.pieCircle:nth-child(6 of path.pieCircle) { fill: #ff7847 !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] g.legend:nth-child(1 of g.legend) rect { fill: #5ea2ff !important; stroke: #5ea2ff !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] g.legend:nth-child(2 of g.legend) rect { fill: #b455f6 !important; stroke: #b455f6 !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] g.legend:nth-child(3 of g.legend) rect { fill: #34d399 !important; stroke: #34d399 !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] g.legend:nth-child(4 of g.legend) rect { fill: #ffe047 !important; stroke: #ffe047 !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] g.legend:nth-child(5 of g.legend) rect { fill: #f04c8a !important; stroke: #f04c8a !important; }
+#write .md-diagram-panel svg[aria-roledescription="pie"] g.legend:nth-child(6 of g.legend) rect { fill: #ff7847 !important; stroke: #ff7847 !important; }
+
+.md-diagram-panel-error {
+    color: var(--spectrum-pink);
+}
+
+.md-meta,
+.md-before,
+.md-after,
+.md-attr {
+    color: var(--control-text-color);
+}
+
+.md-comment {
+    color: var(--code-muted-color);
+    opacity: 0.85;
+    font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+ * Focus Mode
+ * ========================================================================== */
+.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) *,
+.on-focus-mode li[cid]:not(.md-focus):not(.md-focus-container) {
+    color: var(--blur-text-color) !important;
+    transition: color 0.18s ease-out;
+}
+
+.on-focus-mode .md-fences.md-focus .CodeMirror-code > *:not(.CodeMirror-activeline) *,
+.on-focus-mode .CodeMirror.cm-s-inner:not(.CodeMirror-focused) *,
+.on-focus-mode #typora-source .CodeMirror-code > *:not(.CodeMirror-activeline) * {
+    color: var(--blur-text-color) !important;
+}
+
+.on-focus-mode .md-focus,
+.on-focus-mode .md-focus-container {
+    color: var(--text-color);
+}
+
+.on-focus-mode #write img,
+.on-focus-mode #write svg {
+    opacity: 0.42;
+    transition: opacity 0.2s ease-out;
+}
+
+.on-focus-mode #write .md-focus img,
+.on-focus-mode #write .md-focus svg {
+    opacity: 1;
+}
+
+/* ==========================================================================
+ * Typora Chrome UI: Sidebar, Search, Quick Open, Menus, Modals, Preferences
+ * ========================================================================== */
+header, .context-menu, .megamenu-content, footer, button, input, select, textarea {
+    font-family: var(--font-ui);
+}
+
+#typora-sidebar,
+.mac-seamless-mode #typora-sidebar {
+    background-color: var(--side-bar-bg-color);
+    border-right: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+#typora-sidebar code,
+#typora-sidebar tt,
+.md-toc-content code,
+.md-toc-content tt {
+    background: transparent !important;
+    border: none !important;
+    color: inherit !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0 0.22em;
+}
+
+.file-tree-node.active > .file-node-content,
+.outline-item.active,
+.outline-item-active {
+    background-color: var(--active-file-bg-color);
+    border-left: 3px solid var(--active-file-border-color);
+    border-radius: 0 8px 8px 0;
+    color: var(--active-file-text-color);
+    font-weight: 550;
+}
+
+.outline-label.active {
+    color: var(--active-file-text-color);
+    font-weight: 600;
+}
+
+.info-panel-tab.active {
+    color: var(--accent-text-color);
+}
+
+.info-panel-tab.active .info-panel-tab-border {
+    height: 2.5px !important;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--spectrum-blue), var(--spectrum-purple-core)) !important;
+}
+
+footer.ty-footer {
+    background-color: var(--bg-color);
+    border-top: 1px solid var(--border-color);
+    color: var(--control-text-color);
+}
+
+.outline-item:hover,
+.file-list-item:hover,
+.ty-side-sort-btn.active,
+.outline-expander:hover,
+.sidebar-footer-item:hover,
+.footer-item:hover {
+    background-color: var(--item-hover-bg-color);
+}
+
+.sidebar-tabs {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-footer {
+    background-color: var(--side-bar-bg-color);
+    border-top: 1px solid var(--border-color);
+}
+
+.file-list-item-summary,
+.file-list-item-parent-loc,
+.file-list-item-time {
+    color: var(--control-text-color);
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state {
+    visibility: visible;
+}
+
+.outline-expander:before {
+    content: "\f0da";
+    font-family: FontAwesome;
+    font-size: 14px;
+    top: 1px;
+}
+
+.outline-expander:hover:before,
+.outline-item-open > .outline-item > .outline-expander:before {
+    content: "\f0d7";
+}
+
+#typora-quick-open {
+    background-color: var(--window-bg-color);
+    border: 1px solid var(--border-strong-color);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+}
+
+.typora-quick-open-item {
+    background-color: inherit;
+    color: inherit;
+}
+
+.typora-quick-open-item.active,
+.typora-quick-open-item:hover {
+    background-color: var(--active-file-bg-color);
+    color: var(--active-file-text-color);
+}
+
+#md-searchpanel {
+    background-color: var(--window-bg-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+#md-searchpanel input {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-strong-color);
+    border-radius: 8px;
+    color: var(--text-color);
+}
+
+#md-searchpanel .searchpanel-search-option-btn.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #09111f;
+}
+
+.dropdown-menu {
+    background-color: var(--window-bg-color);
+    border: 1px solid var(--border-strong-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    color: var(--text-color);
+}
+
+.dropdown-menu .divider {
+    border-color: var(--border-color);
+}
+
+.megamenu-menu,
+#top-titlebar {
+    background-color: var(--side-bar-bg-color);
+    color: var(--text-color);
+}
+
+#top-titlebar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    pointer-events: none;
+    background: var(--spectrum-ribbon);
+    opacity: 0.85;
+}
+
+/* Seamless Title Bar Alignment Fix (Windows Typora 1.13.x) */
+#top-titlebar #w-traffic-lights {
+    height: 24px;
+}
+
+#top-titlebar #w-max-group,
+#top-titlebar #w-min,
+#top-titlebar #w-max,
+#top-titlebar #w-restore,
+#top-titlebar #w-close,
+#top-titlebar #w-unpin {
+    height: 24px;
+    vertical-align: top;
+}
+
+#top-titlebar #w-full {
+    top: 24px;
+    border-color: var(--border-color);
+}
+
+#top-titlebar #w-pin {
+    top: 51px;
+    border-color: var(--border-color);
+}
+
+#top-titlebar #w-unpin {
+    background-color: var(--window-bg-color);
+}
+
+#top-titlebar #w-titlebar-left,
+#top-titlebar #w-titlebar-left * {
+    background-color: transparent;
+}
+
+#top-titlebar .toolbar-icon.btn.hover,
+#top-titlebar .toolbar-icon.btn:hover {
+    background-color: var(--item-hover-bg-color);
+    color: var(--accent-text-color);
+}
+
+.megamenu-menu-list li a {
+    color: var(--text-color);
+}
+
+.megamenu-menu-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.megamenu-content,
+.megamenu-opened header {
+    background: var(--bg-color);
+}
+
+.megamenu-menu-list li a:hover,
+.megamenu-menu-list li a.active {
+    background-color: var(--item-hover-bg-color);
+    color: var(--accent-text-color);
+}
+
+.megamenu-menu-panel h1,
+.megamenu-menu-panel h2 {
+    font-family: var(--font-heading);
+    color: var(--heading-color);
+}
+
+.megamenu-menu-panel input[type="text"],
+.modal-content input {
+    background: var(--bg-color);
+    border: 1px solid var(--border-strong-color);
+    border-radius: 8px;
+    color: var(--text-color);
+}
+
+.megamenu-menu-panel .btn,
+.long-btn {
+    background-color: var(--window-bg-color);
+    border: 1px solid var(--border-strong-color);
+    border-radius: 999px;
+    color: var(--text-color);
+}
+
+.long-btn:hover,
+.megamenu-menu-panel .btn:hover {
+    border-color: var(--accent-color);
+    background-color: var(--item-hover-bg-color);
+}
+
+#recent-file-panel tbody tr:nth-child(2n-1) {
+    background-color: var(--card-bg-color);
+}
+
+.modal-content {
+    background-color: var(--window-bg-color);
+    border: 1px solid var(--border-strong-color);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    color: var(--text-color);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--border-color);
+}
+
+.modal-backdrop,
+.modal-backdrop.in {
+    background-color: rgba(0, 0, 0, 0.62);
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #09111f;
+    font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--accent-hover-color);
+    border-color: var(--accent-hover-color);
+    color: #09111f;
+}
+
+.ty-preferences .window-content {
+    background-color: var(--bg-color);
+}
+
+.ty-preferences .nav-group-item.active {
+    color: #09111f;
+    background: var(--accent-color);
+    font-weight: 600;
+}
+
+.menu-item-container a.menu-style-btn {
+    background-color: var(--card-bg-color);
+    border-radius: 6px;
+}
+
+#md-notification .btn {
+    border: 0;
+}
+
+#ty-tooltip {
+    background-color: #1f2738;
+    color: #f4f7fc;
+    border: 1px solid var(--border-strong-color);
+    border-radius: 6px;
+}
+
+.md-hover-tip .md-arrow:after {
+    background: #1f2738;
+}
+
+.ty-table-edit {
+    background-color: var(--window-bg-color);
+    border-top: 1px solid var(--border-color);
+}
+
+.ty-show-word-count #footer-word-count,
+.typora-sourceview-on #toggle-sourceview-btn {
+    background: var(--item-hover-bg-color);
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+ * Print Layout (Clean High-Contrast Paper Export — overrides all dark tokens)
+ * ========================================================================== */
+@media print {
+    :root {
+        --bg-color: #ffffff;
+        --side-bar-bg-color: #f3f5f9;
+        --card-bg-color: #ffffff;
+        --window-bg-color: #f6f8fc;
+        --text-color: #171a21;
+        --heading-color: #0f131a;
+        --control-text-color: #5c6678;
+        --border-color: #dce2ec;
+        --border-strong-color: #c2cbd9;
+        --accent-color: #1a63db;
+        --accent-text-color: #1a63db;
+        --spectrum-blue: #1a63db;
+        --spectrum-purple: #6f38c5;
+        --spectrum-green: #177548;
+        --spectrum-yellow: #b46900;
+        --spectrum-pink: #c72d28;
+        --quote-bg-color: #f4f7fc;
+        --quote-text-color: #364052;
+        --table-alt-color: #f5f7fb;
+        --table-border-strong-color: #d6dde9;
+        --table-row-border-color: rgba(23, 26, 33, 0.12);
+        --code-bg-color: #f8fafe;
+        --code-text-color: #171a21;
+        --code-border-color: #dfe5f0;
+        --code-muted-color: #5c6678;
+        --code-keyword-color: #6f38c5;
+        --code-string-color: #177548;
+        --code-number-color: #b46900;
+        --code-symbol-color: #1a63db;
+        --code-type-color: #136578;
+        --code-attr-color: #c72d28;
+        --code-tag-color: #c72d28;
+        --inline-code-color: #6f38c5;
+        --inline-code-bg-color: #f1f4fa;
+        --inline-code-border-color: #dfe5f2;
+        --diagram-bg-color: #ffffff;
+        --panel-border-color: #dce2ec;
+        --mermaid-node-color: #eef4ff;
+        --mermaid-node-border-color: #4285f4;
+        --mermaid-text-color: #171a21;
+        --mermaid-line-color: #5c6678;
+        --mermaid-label-color: #5c6678;
+        --mermaid-cluster-color: #f5f7fb;
+        --mermaid-cluster-border-color: #cbd3e1;
+    }
+    html, body, content {
+        font-size: 13px;
+        background: #ffffff !important;
+        color: #171a21 !important;
+    }
+    table, pre, blockquote, figure, .md-alert, #write img {
+        page-break-inside: avoid;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+    }
+    p {
+        orphans: 3;
+        widows: 3;
+    }
+    pre {
+        word-wrap: break-word;
+    }
+    #write img, table, .md-fences, blockquote, .md-alert {
+        box-shadow: none;
+    }
+}
