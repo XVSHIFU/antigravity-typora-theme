@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-1a63db.svg)](./LICENSE)
 [![Typora](https://img.shields.io/badge/Typora-1.13.x%20Tested-6f38c5.svg)](https://typora.io)
 [![Symmetry](https://img.shields.io/badge/Light%20%2F%20Dark-238%20Paired%20Blocks-177548.svg)](#六质量基线)
+[![LINUX DO](https://img.shields.io/badge/LINUX%20DO-社区-f5a623?logo=discourse&logoColor=white)](https://linux.do)
 
 一套面向长文写作与技术文档的 **Typora 明暗双模主题**：浅色 **空气极光（Prismatic Aura）** `antigravity-light.css` 与深色 **深空像素（Dark Prismatic Pixel）** `antigravity-dark.css`。遵循 **90% 纯净中性画布 + 8% 极克制顶部空气极光 + 2% 高纯度六阶光谱点缀**，明暗两份样式表保持 **238/238 选择器区块逐条同序完全对称**、零悬空变量、零外部网络请求。
 
@@ -112,6 +113,14 @@
 - **结构对称**：`antigravity-light.css` 与 `antigravity-dark.css` 均经过静态脚本校验，**238/238 选择器区块逐条同序完全一致**、括号 100% 平衡、零悬空 CSS 变量。
 - **Mermaid 导出兼容**：每份文件仅保留唯一一处 `--mermaid-theme` 声明，兼顾渲染与导出查找逻辑。
 - **打印与表格回归**：深色模式 `@media print` 自动切换为全量纸面浅色变量；表格单行内代码列内置 `max-width` + `overflow-wrap: anywhere` 防撑宽；引用与 5 类 GitHub Alert 统一采用内缩圆角胶囊彩条。
+
+---
+
+## 七、致谢
+
+感谢 [**LINUX DO**](https://linux.do) 社区的交流与反馈。
+
+> LINUX DO 是一个真诚、友善、团结、专业的技术社区。*Where possible begins.*
 
 ---
 
